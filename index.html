@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richard Livingston | Senior Test Engineer (Game QA)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: rgba(255, 255, 255, 0.09);
+      --max: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: 1rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .summary {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101a;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Metrics */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+    }
+
+    .meta {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .period {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Contact */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">RICHARD <span>LIVINGSTON</span></a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills &amp; Tools</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Game QA &bull; Mobile, Web, PC &amp; Console</div>
+        <h1>Richard Livingston</h1>
+        <div class="subtitle">Senior Test Engineer &bull; Hosur, Tamil Nadu</div>
+        <p class="summary">
+          Senior QA Engineer with 6+ years of manual functional testing on live mobile and web games,
+          including 2.5 years on an online casino slot game (Android, iOS, WebGL). Strong in test case
+          design, regression, exploratory and compatibility testing, API and network debugging with
+          Charles Proxy and Postman, and defect triage in JIRA and TestRail. Own end-to-end QA across
+          60+ sprint and release cycles, and have mentored 10+ testers.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:richieray96@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/richieray96" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a class="btn btn-secondary" href="#projects">View Key Projects</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">6+ Yrs</div>
+            <div class="stat-label">Manual &amp; Live Game QA</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">60+</div>
+            <div class="stat-label">Sprint &amp; Release Cycles</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1,000+</div>
+            <div class="stat-label">Defects Logged in JIRA</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Testers Mentored</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-sub">End-to-end quality ownership across live releases, cross-platform builds, and Agile teams.</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Senior Test Engineer</h3>
+              <div class="meta">Side International Studios Pvt Ltd &bull; Bengaluru</div>
+            </div>
+            <div class="period">June 2020 &ndash; Present</div>
+          </div>
+          <ul>
+            <li>Own end-to-end QA for 10+ features and modules across 5 projects and 60+ sprint and release cycles: requirement analysis, test design, execution, defect management, fix verification, and release sign-off support.</li>
+            <li>Write, review, and execute test cases and plans for games on mobile, web, PC, console, and WebGL, covering functional, regression, smoke, exploratory, and compatibility testing across devices, operating systems, and browsers.</li>
+            <li>Logged and tracked 1,000+ defects in JIRA with clear repro steps, logs, and video; took part in bug-triage and Scrum meetings with developers and producers to prioritize fixes and follow them to closure.</li>
+            <li>Debug issues using Charles Proxy network traces, device logs (ADB, Android Studio), and Postman API checks to isolate client versus server problems before raising defects.</li>
+            <li>Maintain test execution reports, defect summaries, and release-risk updates so stakeholders can judge release readiness.</li>
+            <li>Review team members' test cases for coverage and consistency; mentored 10+ testers on onboarding and QA best practices.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Key Projects</h2>
+        <p class="section-sub">Shipped and live titles across slot mechanics, match-3 puzzle, multiplayer, social, and console/PC RPGs.</p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Hit it Rich by Zynga</h3>
+                <div class="meta">Online Casino Slot Game &bull; Android, iOS, WebGL</div>
+              </div>
+              <div class="period">June 2020 &ndash; Feb 2023</div>
+            </div>
+            <ul>
+              <li>Tested slot mechanics, bonus features, in-app purchases, LiveOps events, and promotions across Android, iOS, and WebGL builds.</li>
+              <li>Ran functional, regression, and compatibility cycles for each release and live event, verifying fixes before sign-off.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Wizard of Oz: Magic Match 3 by Zynga</h3>
+                <div class="meta">Mobile Match-3 Puzzle Game &bull; Android, iOS, Amazon</div>
+              </div>
+              <div class="period">Nov 2024 &ndash; Present</div>
+            </div>
+            <ul>
+              <li>Test levels, boosters, progression, economy, and events on Android, iOS, and Amazon devices.</li>
+              <li>Run compatibility and performance checks with Gamebench and analyse network traffic with Charles Proxy.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>In-House Online Multiplayer Social Deduction Game</h3>
+                <div class="meta">Multiplayer Game &bull; Mobile, PC</div>
+              </div>
+              <div class="period">Aug 2023 &ndash; Feb 2024</div>
+            </div>
+            <ul>
+              <li>Tested lobby and matchmaking, voice and chat, role mechanics, and connectivity issues for an online multiplayer game.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Unknown 9: Awakening by Reflector Entertainment</h3>
+                <div class="meta">Offline Single-Player RPG &bull; Console, PC (PS5, Xbox Series X, PC)</div>
+              </div>
+              <div class="period">Mar 2023 &ndash; Nov 2024</div>
+            </div>
+            <ul>
+              <li>Performed functional and regression testing on an offline single-player RPG for PS5, Xbox Series X, and PC.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>In-House Social Platform for Gamers</h3>
+                <div class="meta">Social Platform &bull; Web, Mobile</div>
+              </div>
+              <div class="period">March 2023 &ndash; July 2023</div>
+            </div>
+            <ul>
+              <li>Validated core functionality and user experience across web browsers and mobile devices.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Core Skills &amp; Tools</h2>
+        <p class="section-sub">Testing methodologies, debugging utilities, platforms, and QA leadership.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Testing &amp; Game QA</h3>
+            <p class="section-sub" style="margin-bottom: 12px;">Functional, Regression, Smoke &amp; Sanity, Exploratory, Compatibility, Ad-hoc, Pre-Release Validation, UAT Support, UI/UX Validation, Slot Mechanics, Bonus Features, In-App Purchases, LiveOps Events &amp; Promotions, Multiplayer &amp; Online Features.</p>
+            <div class="tags">
+              <span class="tag">STLC &amp; SDLC</span>
+              <span class="tag">Agile / Scrum</span>
+              <span class="tag">Defect Triage</span>
+              <span class="tag">Release Sign-Off</span>
+              <span class="tag">Test Case Review</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Platforms &amp; Debugging Tools</h3>
+            <p class="section-sub" style="margin-bottom: 12px;">Android, iOS, Amazon Devices, WebGL &amp; Web Browsers, Windows PC, PS5, Xbox Series X. Client-server flow debugging and log analysis.</p>
+            <div class="tags">
+              <span class="tag">JIRA</span>
+              <span class="tag">Confluence</span>
+              <span class="tag">TestRail</span>
+              <span class="tag">Charles Proxy</span>
+              <span class="tag">Gamebench</span>
+              <span class="tag">Android Studio</span>
+              <span class="tag">ADB</span>
+              <span class="tag">iMazing</span>
+              <span class="tag">TestFlight</span>
+              <span class="tag">Postman</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Selenium (Java)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education &amp; Training</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Bachelor of Engineering</h3>
+            <div class="meta">Hindustan College of Engineering and Technology, Coimbatore</div>
+            <div class="period" style="margin-top: 6px;">2014 &ndash; 2018</div>
+          </div>
+          <div class="card">
+            <h3>Software Testing Course</h3>
+            <div class="meta">Qspiders</div>
+            <p class="section-sub" style="margin-top: 8px; margin-bottom: 0;">Manual testing, API testing (Postman), SQL, and Selenium with Java.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-box">
+          <div>
+            <h3>Richard Livingston</h3>
+            <p class="section-sub" style="margin-bottom: 0;">Hosur, Tamil Nadu &bull; richieray96@gmail.com &bull; +91 9942931593</p>
+          </div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="mailto:richieray96@gmail.com">richieray96@gmail.com</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/richieray96" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Richard Livingston &bull; Senior Test Engineer Portfolio
+    </div>
+  </footer>
+</body>
+</html>
