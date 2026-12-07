@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Richard Livingston | Senior Test Engineer (Game QA)</title>
+  <title>Richard Livingston // Senior Test Engineer (Game QA)</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #182032;
-      --text: #eef2ff;
-      --muted: #9aa7c2;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --border: rgba(255, 255, 255, 0.09);
-      --max: 1040px;
+      --bg: #060911;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(30, 41, 59, 0.75);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: rgba(34, 211, 238, 0.18);
+      --max: 1100px;
     }
 
     * {
@@ -32,11 +36,48 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Animated Tech Grid + Ambient Glow */
+    .tech-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.14), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      animation: gridDrift 26s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 44px 44px, 44px 44px; }
+    }
+
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+      transition: width 0.08s linear;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     .container {
@@ -46,13 +87,100 @@
       padding: 0 24px;
     }
 
-    /* Header / Nav */
+    /* Popup Banner */
+    .top-banner {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.14), rgba(167, 139, 250, 0.14));
+      border-bottom: 1px solid rgba(34, 211, 238, 0.28);
+      backdrop-filter: blur(10px);
+      transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+      max-height: 120px;
+      overflow: hidden;
+    }
+
+    .top-banner.hidden {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 24px;
+      max-width: var(--max);
+      margin: 0 auto;
+      font-size: 0.88rem;
+    }
+
+    .banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .banner-btn {
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--cyan);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .banner-btn:hover {
+      background: rgba(34, 211, 238, 0.26);
+    }
+
+    .close-banner {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .close-banner:hover {
+      color: var(--text);
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 23, 0.85);
-      backdrop-filter: blur(12px);
+      z-index: 40;
+      background: rgba(6, 9, 17, 0.78);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -60,76 +188,119 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 66px;
       gap: 16px;
     }
 
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .brand span {
-      color: var(--accent);
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.9rem;
       color: var(--muted);
-      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
       color: var(--text);
     }
 
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
     /* Hero */
     .hero {
-      padding: 72px 0 48px;
+      padding: 76px 0 56px;
       border-bottom: 1px solid var(--border);
     }
 
     .badge {
-      display: inline-block;
-      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--accent);
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      animation: floatIn 0.6s ease both;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.25rem, 5vw, 3.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 20%, var(--cyan) 65%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: floatIn 0.7s ease both;
     }
 
     .subtitle {
-      font-size: 1.12rem;
-      color: var(--accent-2);
-      font-weight: 600;
-      margin-bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      color: var(--emerald);
+      margin-bottom: 20px;
+      animation: floatIn 0.8s ease both;
     }
 
     .summary {
-      max-width: 780px;
+      max-width: 800px;
       color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 28px;
+      font-size: 1.03rem;
+      margin-bottom: 30px;
+      animation: floatIn 0.9s ease both;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     .btn {
@@ -139,89 +310,142 @@
       padding: 11px 18px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       border: 1px solid var(--border);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #06101a;
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #041019;
       border-color: transparent;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
     }
 
     .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.34);
     }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
+      backdrop-filter: blur(10px);
     }
 
     .btn-secondary:hover {
+      transform: translateY(-2px);
       background: var(--surface-2);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(34, 211, 238, 0.4);
     }
 
-    /* Metrics */
+    /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
     }
 
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      opacity: 0.8;
     }
 
     .stat-num {
-      font-size: 1.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.8rem;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .stat-label {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
-    /* Sections */
+    /* Sections & Scroll Reveal */
     section {
-      padding: 64px 0;
+      padding: 72px 0;
       border-bottom: 1px solid var(--border);
     }
 
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
     .section-title {
-      font-size: 1.65rem;
-      letter-spacing: -0.01em;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       font-size: 0.96rem;
     }
 
-    /* Cards & Grids */
+    /* Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
       padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.42);
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.7);
     }
 
     .card-header {
@@ -230,22 +454,28 @@
       align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.16rem;
     }
 
     .meta {
-      color: var(--accent);
+      color: var(--cyan);
       font-size: 0.88rem;
       font-weight: 600;
+      margin-top: 2px;
     }
 
     .period {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     ul {
@@ -257,6 +487,24 @@
       margin-top: 8px;
     }
 
+    .card-footer-btn {
+      margin-top: 16px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .card-footer-btn:hover {
+      background: rgba(34, 211, 238, 0.2);
+      transform: translateX(2px);
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -265,48 +513,161 @@
     }
 
     .tag {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
 
     /* Contact */
     .contact-box {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(167, 139, 250, 0.08));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 26px;
     }
 
     footer {
-      padding: 28px 0;
+      padding: 30px 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
     }
 
-    @media (max-width: 640px) {
+    /* Dialog / Modal */
+    dialog.tech-dialog {
+      margin: auto;
+      max-width: 640px;
+      width: calc(100% - 32px);
+      background: #0b1120;
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+      animation: dialogPop 0.22s ease;
+    }
+
+    dialog.tech-dialog::backdrop {
+      background: rgba(2, 6, 17, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes dialogPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .dialog-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dialog-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+
+    .dialog-close {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .dialog-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .dialog-body {
+      padding: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .dialog-body p + p {
+      margin-top: 12px;
+    }
+
+    .dialog-body strong {
+      color: var(--text);
+    }
+
+    .dialog-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
       }
       .hero {
-        padding-top: 48px;
+        padding-top: 52px;
+      }
+      .banner-inner {
+        flex-wrap: wrap;
       }
     }
   </style>
 </head>
 <body>
+  <div class="tech-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Dismissible Top Popup Banner -->
+  <div class="top-banner" id="qaBanner" role="region" aria-label="QA Highlights Banner">
+    <div class="banner-inner">
+      <div class="banner-pill">
+        <span class="pulse-dot"></span>
+        <span><strong>6+ Yrs Game QA</strong> &bull; 60+ Release Cycles &bull; Charles Proxy, Postman, ADB, Gamebench &amp; JIRA</span>
+      </div>
+      <div class="banner-actions">
+        <button class="banner-btn" type="button" onclick="openModal('qa-workflow')">QA Workflow Dialog</button>
+        <button class="close-banner" type="button" aria-label="Dismiss banner" onclick="dismissBanner()">&times;</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="container nav">
-      <a href="#top" class="brand">RICHARD <span>LIVINGSTON</span></a>
+      <a href="#top" class="brand">
+        <span>RICHARD LIVINGSTON</span>
+        <span class="brand-tag">STE // QA</span>
+      </a>
       <nav class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -322,7 +683,7 @@
       <div class="container">
         <div class="badge">Game QA &bull; Mobile, Web, PC &amp; Console</div>
         <h1>Richard Livingston</h1>
-        <div class="subtitle">Senior Test Engineer &bull; Hosur, Tamil Nadu</div>
+        <div class="subtitle">&gt; Senior Test Engineer &bull; Hosur, Tamil Nadu</div>
         <p class="summary">
           Senior QA Engineer with 6+ years of manual functional testing on live mobile and web games,
           including 2.5 years on an online casino slot game (Android, iOS, WebGL). Strong in test case
@@ -334,32 +695,33 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="mailto:richieray96@gmail.com">Email Me</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/richieray96" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-          <a class="btn btn-secondary" href="#projects">View Key Projects</a>
+          <button class="btn btn-secondary" type="button" onclick="openModal('debugging-stack')">Inspect Debugging Stack</button>
         </div>
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-num">6+ Yrs</div>
+            <div class="stat-num" data-target="6">6+ Yrs</div>
             <div class="stat-label">Manual &amp; Live Game QA</div>
           </div>
           <div class="stat">
-            <div class="stat-num">60+</div>
+            <div class="stat-num" data-target="60">60+</div>
             <div class="stat-label">Sprint &amp; Release Cycles</div>
           </div>
           <div class="stat">
-            <div class="stat-num">1,000+</div>
+            <div class="stat-num" data-target="1000">1,000+</div>
             <div class="stat-label">Defects Logged in JIRA</div>
           </div>
           <div class="stat">
-            <div class="stat-num">10+</div>
+            <div class="stat-num" data-target="10">10+</div>
             <div class="stat-label">Testers Mentored</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="reveal">
       <div class="container">
+        <div class="section-kicker">// 01. Experience</div>
         <h2 class="section-title">Professional Experience</h2>
         <p class="section-sub">End-to-end quality ownership across live releases, cross-platform builds, and Agile teams.</p>
 
@@ -379,14 +741,16 @@
             <li>Maintain test execution reports, defect summaries, and release-risk updates so stakeholders can judge release readiness.</li>
             <li>Review team members' test cases for coverage and consistency; mentored 10+ testers on onboarding and QA best practices.</li>
           </ul>
+          <button class="card-footer-btn" type="button" onclick="openModal('triage-protocol')">View Triage &amp; Sign-Off Protocol &rarr;</button>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="reveal">
       <div class="container">
+        <div class="section-kicker">// 02. Shipped &amp; Live Titles</div>
         <h2 class="section-title">Key Projects</h2>
-        <p class="section-sub">Shipped and live titles across slot mechanics, match-3 puzzle, multiplayer, social, and console/PC RPGs.</p>
+        <p class="section-sub">Click any project to open a quick QA scope dialog.</p>
 
         <div class="grid-2">
           <article class="card">
@@ -395,12 +759,13 @@
                 <h3>Hit it Rich by Zynga</h3>
                 <div class="meta">Online Casino Slot Game &bull; Android, iOS, WebGL</div>
               </div>
-              <div class="period">June 2020 &ndash; Feb 2023</div>
+              <div class="period">Jun 2020 &ndash; Feb 2023</div>
             </div>
             <ul>
               <li>Tested slot mechanics, bonus features, in-app purchases, LiveOps events, and promotions across Android, iOS, and WebGL builds.</li>
               <li>Ran functional, regression, and compatibility cycles for each release and live event, verifying fixes before sign-off.</li>
             </ul>
+            <button class="card-footer-btn" type="button" onclick="openModal('hit-it-rich')">QA Scope &amp; Focus &rarr;</button>
           </article>
 
           <article class="card">
@@ -415,6 +780,7 @@
               <li>Test levels, boosters, progression, economy, and events on Android, iOS, and Amazon devices.</li>
               <li>Run compatibility and performance checks with Gamebench and analyse network traffic with Charles Proxy.</li>
             </ul>
+            <button class="card-footer-btn" type="button" onclick="openModal('wizard-of-oz')">QA Scope &amp; Focus &rarr;</button>
           </article>
 
           <article class="card">
@@ -428,6 +794,7 @@
             <ul>
               <li>Tested lobby and matchmaking, voice and chat, role mechanics, and connectivity issues for an online multiplayer game.</li>
             </ul>
+            <button class="card-footer-btn" type="button" onclick="openModal('social-deduction')">QA Scope &amp; Focus &rarr;</button>
           </article>
 
           <article class="card">
@@ -441,6 +808,7 @@
             <ul>
               <li>Performed functional and regression testing on an offline single-player RPG for PS5, Xbox Series X, and PC.</li>
             </ul>
+            <button class="card-footer-btn" type="button" onclick="openModal('unknown-9')">QA Scope &amp; Focus &rarr;</button>
           </article>
 
           <article class="card">
@@ -449,18 +817,20 @@
                 <h3>In-House Social Platform for Gamers</h3>
                 <div class="meta">Social Platform &bull; Web, Mobile</div>
               </div>
-              <div class="period">March 2023 &ndash; July 2023</div>
+              <div class="period">Mar 2023 &ndash; Jul 2023</div>
             </div>
             <ul>
               <li>Validated core functionality and user experience across web browsers and mobile devices.</li>
             </ul>
+            <button class="card-footer-btn" type="button" onclick="openModal('social-platform')">QA Scope &amp; Focus &rarr;</button>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="reveal">
       <div class="container">
+        <div class="section-kicker">// 03. Capabilities</div>
         <h2 class="section-title">Core Skills &amp; Tools</h2>
         <p class="section-sub">Testing methodologies, debugging utilities, platforms, and QA leadership.</p>
 
@@ -499,14 +869,15 @@
       </div>
     </section>
 
-    <section id="education">
+    <section id="education" class="reveal">
       <div class="container">
+        <div class="section-kicker">// 04. Background</div>
         <h2 class="section-title">Education &amp; Training</h2>
         <div class="grid-2">
           <div class="card">
             <h3>Bachelor of Engineering</h3>
             <div class="meta">Hindustan College of Engineering and Technology, Coimbatore</div>
-            <div class="period" style="margin-top: 6px;">2014 &ndash; 2018</div>
+            <div class="period" style="margin-top: 8px; display: inline-block;">2014 &ndash; 2018</div>
           </div>
           <div class="card">
             <h3>Software Testing Course</h3>
@@ -517,8 +888,9 @@
       </div>
     </section>
 
-    <section id="contact" style="border-bottom: none;">
+    <section id="contact" class="reveal" style="border-bottom: none;">
       <div class="container">
+        <div class="section-kicker">// 05. Connect</div>
         <h2 class="section-title">Get in Touch</h2>
         <div class="contact-box">
           <div>
@@ -536,8 +908,127 @@
 
   <footer>
     <div class="container">
-      Richard Livingston &bull; Senior Test Engineer Portfolio
+      Richard Livingston &bull; Senior Test Engineer Portfolio &bull;
+      <button type="button" onclick="restoreBanner()" style="background:none;border:none;color:var(--cyan);cursor:pointer;text-decoration:underline;font-size:inherit;">Show Top Banner</button>
     </div>
   </footer>
+
+  <!-- Interactive Detail Dialog -->
+  <dialog class="tech-dialog" id="infoDialog">
+    <div class="dialog-head">
+      <div class="dialog-title-wrap">
+        <span class="dialog-pill" id="dialogBadge">QA NOTE</span>
+        <h3 id="dialogTitle" style="font-size:1.08rem;">Details</h3>
+      </div>
+      <button class="dialog-close" type="button" aria-label="Close dialog" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+    <div class="dialog-foot">
+      <button class="btn btn-primary" type="button" onclick="closeModal()">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Scroll Progress Bar
+    const progressEl = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressEl.style.width = `${pct}%`;
+    });
+
+    // Section Scroll Reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Top Popup Banner Controls
+    const banner = document.getElementById("qaBanner");
+    function dismissBanner() {
+      banner.classList.add("hidden");
+    }
+    function restoreBanner() {
+      banner.classList.remove("hidden");
+    }
+
+    // Modal Dialog Data & Controls
+    const modal = document.getElementById("infoDialog");
+    const dialogBadge = document.getElementById("dialogBadge");
+    const dialogTitle = document.getElementById("dialogTitle");
+    const dialogBody = document.getElementById("dialogBody");
+
+    const modalData = {
+      "qa-workflow": {
+        badge: "RELEASE LIFECYCLE",
+        title: "End-to-End QA & LiveOps Execution",
+        body: "<p><strong>Scope:</strong> Requirement analysis, test planning and review, functional, smoke, regression, exploratory, and compatibility testing across 60+ sprint and release cycles.</p><p><strong>Verification:</strong> Client-server isolation via Charles Proxy, ADB, Android Studio, and Postman before defect triage in JIRA and TestRail.</p>"
+      },
+      "debugging-stack": {
+        badge: "DIAGNOSTICS",
+        title: "Client-Server & Device Debugging Toolkit",
+        body: "<p><strong>Network &amp; API:</strong> Charles Proxy traffic inspection and Postman API validation to pinpoint client vs. server faults.</p><p><strong>Device &amp; Performance:</strong> ADB, Android Studio logs, iMazing, TestFlight, Gamebench performance checks, plus SQL queries and foundational Selenium (Java).</p>"
+      },
+      "triage-protocol": {
+        badge: "DEFECT TRIAGE",
+        title: "JIRA Defect Reporting &amp; Stakeholder Sign-Off",
+        body: "<p><strong>Defect Quality:</strong> 1,000+ issues logged in JIRA with crisp reproduction steps, device/OS context, logs, and video capture.</p><p><strong>Alignment:</strong> Collaborative bug triage and Scrum syncs with developers and producers, paired with release-risk reporting for confident sign-off.</p>"
+      },
+      "hit-it-rich": {
+        badge: "JUNE 2020 - FEB 2023",
+        title: "Hit it Rich by Zynga",
+        body: "<p><strong>Platforms:</strong> Android, iOS, WebGL.</p><p><strong>Focus:</strong> Slot mechanics, bonus features, in-app purchases, LiveOps events, promotions, and regression/compatibility sign-off across live builds.</p>"
+      },
+      "wizard-of-oz": {
+        badge: "NOV 2024 - PRESENT",
+        title: "Wizard of Oz: Magic Match 3 by Zynga",
+        body: "<p><strong>Platforms:</strong> Android, iOS, Amazon.</p><p><strong>Focus:</strong> Levels, boosters, progression, economy, and events, supported by Gamebench compatibility/performance checks and Charles Proxy network analysis.</p>"
+      },
+      "social-deduction": {
+        badge: "AUG 2023 - FEB 2024",
+        title: "In-House Online Multiplayer Social Deduction Game",
+        body: "<p><strong>Platforms:</strong> Mobile, PC.</p><p><strong>Focus:</strong> Lobby and matchmaking flows, voice and chat features, role mechanics, and network/connectivity edge cases.</p>"
+      },
+      "unknown-9": {
+        badge: "MAR 2023 - NOV 2024",
+        title: "Unknown 9: Awakening by Reflector Entertainment",
+        body: "<p><strong>Platforms:</strong> PS5, Xbox Series X, PC.</p><p><strong>Focus:</strong> Functional and regression testing across console and PC builds for an offline single-player RPG.</p>"
+      },
+      "social-platform": {
+        badge: "MAR 2023 - JULY 2023",
+        title: "In-House Social Platform for Gamers",
+        body: "<p><strong>Platforms:</strong> Web, Mobile.</p><p><strong>Focus:</strong> Core functional flows and cross-browser / mobile UX validation.</p>"
+      }
+    };
+
+    function openModal(key) {
+      const item = modalData[key];
+      if (!item) return;
+      dialogBadge.textContent = item.badge;
+      dialogTitle.innerHTML = item.title;
+      dialogBody.innerHTML = item.body;
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      }
+    }
+
+    function closeModal() {
+      if (typeof modal.close === "function") {
+        modal.close();
+      }
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
 </body>
 </html>
